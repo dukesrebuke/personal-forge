@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Module {
+  id        Int      @id @default(autoincrement())
+  title     String
+  order     Int
+  sections  Section[]
+}
+
+model Section {
+  id        Int      @id @default(autoincrement())
+  title     String
+  order     Int
+  moduleId Int
+  module   Module   @relation(fields: [moduleId], references: [id])
+  cards    Card[]
+}
+
+model Card {
+  id        Int      @id @default(autoincrement())
+  content   String
+  order     Int
+  sectionId Int
+  section   Section  @relation(fields: [sectionId], references: [id])
+}
